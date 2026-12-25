@@ -9,4 +9,4 @@ Landing page, Privacy Policy, Terms of Use and Support for **Firework Night: Zom
 - `fonts/`: Rajdhani (SIL Open Font License, see `fonts/Rajdhani_OFL.txt`), served from here so
   the site loads nothing from other companies
 
-When the store pages are live, replace the two "Coming soon" badges in `index.html` with links.
+The badges in `index.html` link to the live store pages: App Store https://apps.apple.com/app/id6849453121 and Google Play https://play.google.com/store/apps/details?id=com.reach.fireworknight.

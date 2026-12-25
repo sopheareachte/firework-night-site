@@ -85,6 +85,7 @@ a:hover { color: #8be9ff; }
   background: var(--panel); border: 1px solid var(--line); color: var(--text);
   font: 600 18px/1.1 var(--display); letter-spacing: 0.3px; text-decoration: none;
 }
+.store:hover, .store:focus-visible { border-color: var(--gold); background: rgba(255, 201, 74, 0.08); }
 .store small { display: block; color: var(--muted); font: 500 12px/1.2 var(--body); letter-spacing: 0; }
 .store svg { width: 26px; height: 26px; flex: none; fill: currentColor; }
 .facts { display: flex; flex-wrap: wrap; gap: 8px 18px; list-style: none; padding: 0; margin: 0; color: var(--muted); font-size: 15px; }
