@@ -29,7 +29,7 @@
 }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
 body {
   margin: 0;
   background: var(--ink);
@@ -86,6 +86,8 @@ a:hover { color: #8be9ff; }
   font: 600 18px/1.1 var(--display); letter-spacing: 0.3px; text-decoration: none;
 }
 .store:hover, .store:focus-visible { border-color: var(--gold); background: rgba(255, 201, 74, 0.08); }
+.store, .button { transition: transform 0.12s ease, background-color 0.12s ease, border-color 0.12s ease; touch-action: manipulation; }
+.store:active, .button:active { transform: scale(0.97); }
 .store small { display: block; color: var(--muted); font: 500 12px/1.2 var(--body); letter-spacing: 0; }
 .store svg { width: 26px; height: 26px; flex: none; fill: currentColor; }
 .facts { display: flex; flex-wrap: wrap; gap: 8px 18px; list-style: none; padding: 0; margin: 0; color: var(--muted); font-size: 15px; }
@@ -156,7 +158,8 @@ section { padding-block: 56px; }
   border: 1px solid var(--line);
 }
 .cta p { color: #c2cae4; margin: 0 auto 24px; max-width: 34em; }
-.cta .badges { justify-content: center; }
+.cta .badges { justify-content: center; margin-bottom: 20px; }
+.cta-link { color: var(--muted); font-size: 15px; }
 
 /* ---------- document pages ---------- */
 .doc { padding-block: 48px 72px; }

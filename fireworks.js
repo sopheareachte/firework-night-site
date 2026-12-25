@@ -7,7 +7,11 @@
   let w = 0, h = 0, dpr = 1, sparks = [], rockets = [], stars = [], next = 0;
 
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const nd = Math.min(window.devicePixelRatio || 1, 2);
+    // Phones fire resize when the address bar slides away on scroll. Resizing
+    // the canvas clears it, so only do it when its size really changed.
+    if (canvas.clientWidth === w && canvas.clientHeight === h && nd === dpr && canvas.width) return;
+    dpr = nd;
     w = canvas.clientWidth; h = canvas.clientHeight;
     canvas.width = w * dpr; canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -32,8 +36,9 @@
     }
   }
 
-  let last = performance.now();
+  let last = performance.now(), visible = true, running = false;
   function frame(now) {
+    if (!visible || document.hidden) { running = false; return; }
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     ctx.fillStyle = 'rgba(6, 9, 20, 0.24)';
     ctx.fillRect(0, 0, w, h);
@@ -65,7 +70,15 @@
     requestAnimationFrame(frame);
   }
 
+  function start() {
+    if (running || !visible || document.hidden) return;
+    running = true; last = performance.now();
+    requestAnimationFrame(frame);
+  }
+  // Pause when the hero is scrolled away or the tab is hidden, to save battery.
+  new IntersectionObserver((e) => { visible = e[0].isIntersecting; start(); }).observe(canvas);
+  document.addEventListener('visibilitychange', start);
   addEventListener('resize', resize);
   resize();
-  requestAnimationFrame(frame);
+  start();
 })();
